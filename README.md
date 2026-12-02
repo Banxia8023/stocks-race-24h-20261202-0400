@@ -12,7 +12,7 @@ On the frozen dev window NVDAX rose +0.21% (9.4 bps one-minute volatility) and T
 
 - **Bar 0:** buy a $492 core in each of NVDAX and TSLAX (each under the 50%-of-equity weight cap), leaving $16 cash.
 - **Rotation:** eleven small cycles alternate between the two names — sell a $20 slice, buy $20 back three bars later. With the two core buys that is 24 filled trades, clearing the 20-trade race bar, while the whole rotation costs well under a dollar. All cycles finish inside the first ~120 bars; afterwards the bot holds both cores to the end.
-- **Robustness:** `max_slippage_bps = 150`; fills are read back, a rejected step retries on later bars with a fresh client id (up to six tries), steps run strictly in order, and every buy is capped by cash on hand and weight room.
+- **Robustness:** `max_slippage_bps = 150`; fills are read back, a rejected step retries on later bars with a fresh client id (up to thirty tries), steps run strictly in order, and every buy is capped by cash on hand and weight room.
 
 Confirmed by the kit's own grade-local on the dev window: **net PnL +$2.42, 24 trades, 0 rejected, 2.44% maximum drawdown**, action log reproduced byte for byte on regrade. The dev gate needs PnL above $0 and the race bar needs at least 20 trades with at most 25% drawdown: both clear.
 
