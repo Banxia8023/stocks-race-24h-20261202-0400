@@ -25,7 +25,7 @@
 //   - Robustness: orders carry max_slippage_bps = 150 (a one-minute jump
 //     beyond that is a stale-pool artefact, not a fill worth taking);
 //     every fill is read back, a rejected step is retried on later bars
-//     with a fresh client id up to six times, and steps run strictly in
+//     with a fresh client id up to thirty times, and steps run strictly in
 //     order so a buy-back never jumps ahead of the sell that funds it. A
 //     buy is capped by cash on hand and by the weight room the cap leaves,
 //     so a strong rally cannot make the buy-back itself illegal.
@@ -47,7 +47,7 @@ const FIRST_SELL_BAR = 8; // trade index of the first rotation sell
 const SELL_SPACING = 10; // bars between rotation sells
 const REBUY_GAP = 3; // bars from a sell to its buy-back
 const MAX_SLIPPAGE_BPS = 150;
-const MAX_TRIES = 6;
+const MAX_TRIES = 30; // generous: the schedule ends ~bar 111 of 1,440
 
 interface Step {
   id: string;
